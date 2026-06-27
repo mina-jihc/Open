@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Reasons Why You're Amazing ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff8dc7,#b7ffaf,#ffd6ec,#c6b6ff);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:700px;
+max-width:90%;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+color:rgb(255, 186, 186);
+z-index:2;
+}
+
+h1{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.subtitle{
+opacity:.9;
+margin-bottom:30px;
+}
+
+#reason{
+background:rgba(255,255,255,.2);
+padding:30px;
+border-radius:20px;
+font-size:24px;
+min-height:150px;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:.4s;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff4fa0;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#count{
+margin-top:18px;
+font-size:18px;
+opacity:.9;
+}
+
+.fade{
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:.7;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❀ 100 Reasons Why You're Amazing</h1>
+
+<p class="subtitle">
+You may not realize how incredible you are...
+so here's a little reminder.
+</p>
+
+<div id="reason">
+STAAART
+</div>
+
+<button onclick="nextReason()">
+Show Next Reason 
+</button>
+
+<div id="count">
+0 / 100
+</div>
+
+</div>
+
+<script>
+
+const reasons=[
+
+"Your smile can brighten someone's day.",
+"You're kind even when nobody notices.",
+"You make people feel comfortable.",
+"You genuinely care about others.",
+"Your laugh is contagious.",
+"You're stronger than you realize.",
+"You never stop learning.",
+"You make ordinary moments special.",
+"You're thoughtful.",
+"You have a beautiful heart.",
+
+"You're creative.",
+"You notice little details.",
+"You're patient.",
+"You listen with genuine interest.",
+"You encourage people.",
+"You're funny in your own way.",
+"You make people feel valued.",
+"You're authentic.",
+"You have wonderful ideas.",
+"You're curious about life.",
+
+"You're brave.",
+"You're caring.",
+"You spread positivity.",
+"You make people smile.",
+"You appreciate the little things.",
+"You have a warm personality.",
+"You're dependable.",
+"You're respectful.",
+"You make conversations enjoyable.",
+"You inspire people.",
+
+"You believe in others.",
+"You're full of potential.",
+"You make memories unforgettable.",
+"You're compassionate.",
+"You choose kindness.",
+"You're intelligent.",
+"You're trustworthy.",
+"You never stop improving.",
+"You make life more colorful.",
+"You're encouraging.",
+
+"You make people feel accepted.",
+"You're unique.",
+"You have a calming presence.",
+"You brighten every room.",
+"You make friends feel safe.",
+"You have a generous heart.",
+"You're adventurous.",
+"You make ordinary days better.",
+"You always try your best.",
+"You deserve happiness.",
+
+"You're resilient.",
+"You inspire confidence.",
+"You have a beautiful soul.",
+"You make the world better.",
+"You're optimistic.",
+"You care deeply.",
+"You help people grow.",
+"You give hope.",
+"You have incredible determination.",
+"You're open-minded.",
+
+"You're gentle.",
+"You notice what others miss.",
+"You're supportive.",
+"You are unforgettable.",
+"You are appreciated.",
+"You matter.",
+"You make life brighter.",
+"You are genuine.",
+"You are thoughtful.",
+"You have a kind spirit.",
+
+"You make people laugh.",
+"You stay true to yourself.",
+"You're a wonderful friend.",
+"You encourage dreams.",
+"You see beauty everywhere.",
+"You make others feel important.",
+"You have endless potential.",
+"You make difficult days easier.",
+"You make people feel heard.",
+"You inspire kindness.",
+
+"You're full of surprises.",
+"You never give up easily.",
+"You bring comfort.",
+"You're full of hope.",
+"You make every friendship meaningful.",
+"You have a wonderful imagination.",
+"You always leave a positive impact.",
+"You are one of a kind.",
+"You make people proud.",
+"You have a heart of gold.",
+
+"You make the world a happier place.",
+"You deserve every good thing.",
+"Your future is bright.",
+"You're capable of amazing things.",
+"You make people believe in themselves.",
+"You make every moment better.",
+"You remind people to smile.",
+"You are enough exactly as you are.",
+"You are loved more than you know.",
+"The best reason... because you're simply YOU. 🩶"
+
+];
+
+let index=0;
+
+function nextReason(){
+
+const box=document.getElementById("reason");
+const count=document.getElementById("count");
+
+box.classList.remove("fade");
+void box.offsetWidth;
+box.classList.add("fade");
+
+if(index<reasons.length){
+
+box.innerHTML=reasons[index];
+
+count.innerHTML=(index+1)+" / "+reasons.length;
+
+index++;
+
+}else{
+
+box.innerHTML=
+"<h2>💌 Surprise!</h2><br>Thank you for being exactly who you are. Never forget how much light you bring into the lives of the people around you. This little page could never capture everything that makes you amazing, but I hope it reminded you that you're appreciated more than you know. ❤️";
+
+document.querySelector("button").style.display="none";
+
+}
+
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=4+Math.random()*5+"s";
+
+h.style.fontSize=20+Math.random()*25+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},9000);
+
+}
+
+setInterval(heart,500);
+
+</script>
+
+</body>
+</html>
